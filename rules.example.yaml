@@ -1,0 +1,105 @@
+# 北纬30° 地形作曲 规则参数 v1 —— 电影感世界融合
+# Melody rules match v0 except ties and the ocean register. Everything new is a layer driven by data and switched on here.
+version: v1
+bpm: 96
+
+time:
+  land_km_per_beat: 50
+  ocean_km_per_beat: 250
+
+pitch:
+  sea_level_semi: -5
+  up_semis: 30
+  up_ref_m: 7000
+  down_semis: 18            # v0 used 24; the ocean sat at MIDI 36–40 and was muddy
+  down_ref_m: 9200
+  curve: sqrt
+  base_scale: [0, 2, 4, 7, 9]
+
+rhythm:
+  thresholds_m: [25, 150]
+  max_tie_beats: 2          # v0 used 4; plains now pulse on half notes instead of whole bars
+  land_fraction_for_note: 0.5
+  ocean_note_beats: 2
+
+regions:
+  min_ocean_region_km: 600
+  min_land_region_km: 100
+  crossfade_bars: 1
+  map:
+    China: east_asia
+    Nepal: south_asia
+    India: south_asia
+    Pakistan: south_asia
+    Afghanistan: iran_plateau
+    Iran: iran_plateau
+    Kuwait: west_asia
+    Iraq: west_asia
+    Saudi Arabia: west_asia
+    Jordan: west_asia
+    Israel: west_asia
+    Egypt: nile_libya
+    Libya: nile_libya
+    Algeria: maghreb
+    Morocco: maghreb
+    United States of America: gulf_coast
+    Mexico: mexico
+    Japan: japan
+  style:                    # het_prog = the regional instrument that plays the heterophony voice
+    intro:        {station: intro,   zh: 序·东海,          gain: 0.8}
+    east_asia:    {station: china,   zh: 东亚·中国,        gain: 1.0, het_prog: 110}   # fiddle ≈ 二胡
+    south_asia:   {station: india,   zh: 喜马拉雅—南亚,    gain: 1.0, het_prog: 73}    # flute ≈ bansuri
+    iran_plateau: {station: persia,  zh: 伊朗高原,         gain: 1.0, het_prog: 77, het_vol: 62}    # breathy ≈ ney (GM shakuhachi is loud: measured -4.9 dB vs the station at vol 88)
+    west_asia:    {station: mideast, zh: 西亚,             gain: 1.0, het_prog: 15}    # dulcimer ≈ qanun
+    nile_libya:   {station: rast,    zh: 尼罗河—利比亚,    gain: 1.0, het_prog: 110}   # fiddle ≈ rababa
+    maghreb:      {station: gnawa,   zh: 马格里布,         gain: 1.0, het_prog: 68}    # oboe ≈ ghaita
+    gulf_coast:   {station: blues,   zh: 美国墨西哥湾沿岸,  gain: 1.0, het_prog: 27}    # clean electric guitar fills
+    mexico:       {station: norteno, zh: 墨西哥北部,       gain: 1.0, het_prog: 56}    # trumpet
+    ocean:        {station: ocean,   zh: 海洋,             gain: 0.75}
+
+intro_bars: 2               # East China Sea: sea, the sea-level tone, the motif
+coda_bars: 2
+
+layers:
+  heterophony:              # 支声复调: local relief (elevation minus the 200 km trend) bends a second voice around the melody
+    trend_km: 200
+    unit_m: 30              # |relief| 30 m → 1 scale step, 120 → 2, 270 → 3, 480 → 4
+    max_steps: 4
+    octave: 1
+    vel: 72
+    vol: 88
+  horizon:                  # 远山声部: the highest ground within ±0.5° (≈55 km N/S) in each bar, slow strings
+    prog: 49
+    vol: 74
+    vel: 56
+    octave: 0
+  pad:                      # shared glue: open-fifth drone on the region's tonic
+    prog: 89
+    vol: 50                 # v1 first pass 62: shared layers were only 2.6 dB under the regional instruments in the mountains
+    vel: 48
+  energy:                   # percussion density follows the bar's mean elevation
+    levels_m: [200, 1500, 3500]
+    vol: 80                 # v1 first pass 100
+  dynamics:                 # uphill louder, downhill softer (trend slope)
+    slope_ref_m_per_km: 6
+    max_vel_delta: 14
+  plateau:                  # bars above this mean elevation add long horn + singing-bowl bells
+    min_m: 3000
+    horn_vol: 56            # first pass 82 measured -6.7 dB vs the station (too loud)
+    bowl_vol: 100           # first pass 62 measured -35 dB (inaudible)
+  below_sea:                # land below this elevation: accompaniment drops out, only melody and drones stay
+    max_m: -10
+    keep: [mel, drone, tan, kam, sea]
+  motif:                    # 陆地轮廓动机: all land on the route cut into 6 equal distances, mean elevation of each → 6 notes
+    mode: land_parts          # (A D G D D E: up to the Himalaya, down to the plains, a lift at Mexico)
+    parts: 6                  # it plays in the last bar of every region before the border, in that region's scale
+    prog: 9                 # glockenspiel, doubled an octave lower by celesta
+    vel: 100
+    vol: 120                # first pass (vol 88, vel 72) measured -31 dB vs the station: inaudible
+  coast_gliss:
+    prog: 46
+  events: true              # summit / lowest land / deepest water get their own hits
+
+mix:
+  target_lufs: -14
+  ceiling: 0.89
