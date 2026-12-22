@@ -163,11 +163,13 @@ python $S/scripts/check_stem.py <stem.wav> <part.mid>        # 逐音检查，�
 ### 6. 混音
 
 ```bash
-python $S/scripts/mix_region.py out/v1/suno/takes/<地区>/stems <t0> <t1>   # 每件乐器按测量结果定电平，带声像和混响
-python $S/scripts/join_regions.py                                          # 连成一首，−14 LUFS，峰值 −1 dBFS
-python $S/scripts/check30.py v1                                            # 再查一遍旋律是不是最清楚的
+T=out/v1/suno/takes
+python $S/scripts/mix_region.py $T/<地区>/stems <t0> <t1> $T/<地区>/mix_v1.wav   # 每件乐器按测量结果定电平，带声像和混响
+python $S/scripts/join_regions.py $T/joined_v1.wav $T/<地区一>/mix_v1.wav:<t0> $T/<地区二>/mix_v1.wav:<t0> …   # 连成一首，−14 LUFS，峰值 −1 dBFS
 ```
 
+- 混完以后，旋律是不是最清楚的那个声部要靠耳朵听，电平可以看 `levels.json`。`check30.py` 查的是合成的骨架版，查不到这里的混音。
+- `<t0> <t1>` 是这个地区在曲子里的起止秒数，看 `notes.json` 的 `runs`。文件名要以 `v1.wav` 结尾，第 7 步的 `export_tracks.py` 靠它找电平记录。
 - `mix_region.py` 里的 `MIXES` 表要按这条线的地区和乐器重写。电平按测量来定：每件乐器先按有效 RMS 归一，再设成比领奏低多少 dB。不要只凭耳朵。
 - **停下来给作者听整首。** 定稿以后再做发布用的母带（音乐平台发布包：WAV、FLAC、mp3、封面、滚动坐标歌词）。
 
@@ -176,8 +178,18 @@ python $S/scripts/check30.py v1                                            # 再
 ```bash
 python $S/scripts/export_mv.py       # → mv/public/line/mv_data.json：每个剖面格、每个音的发布时间
 python $S/scripts/export_tracks.py   # → tracks.json：每一轨的起音，给画面脉动用
-python $S/mv/tools/cut_strip.py <lat-0.6> <lat+0.6>    # NASA Blue Marble 卫星条带，南在上
+python $S/mv/tools/cut_strip.py <lat-0.6> <lat+0.6>    # NASA Blue Marble 卫星条带，南在上；瓦片先放进 data/raw/bluemarble/
 ```
+
+`cut_strip.py` 目前只支持北纬，南纬的线这一步做不了。
+
+**换了线，这几张写死的表都要重写**（现在填的是《北纬30°》的地区、乐器和秒数）：
+- 第 5 步 `export_parts.py` 的 `PARTS`；用到 `comp_stems.py` 的话还有 `CHOICE`；
+- 第 6 步 `mix_region.py` 的 `MIXES`；
+- 第 7 步 `export_mv.py` 的 `INFO` 和尾声的秒数、经度，`export_tracks.py` 的 `REG`；
+- 封面 `cover_ring.py` 里的标题和小字（「北纬30°」那几行）。
+
+表没改就跑，脚本会提示缺了哪个地区；尾声的秒数和封面的字不会提示，自己记着改。
 
 MV 引擎在 `mv/src/lat30/`，是《北纬30°》的原样代码，复制进 Remotion 工程的 `src/` 再改。说明见 `mv/README.md`：哪些地方只适用于北纬30°，换一条线要改什么。
 
@@ -192,7 +204,7 @@ MV 引擎在 `mv/src/lat30/`，是《北纬30°》的原样代码，复制进 Re
 
 出片：
 - 分层渲染用 `mv/tools/render_layers.sh`，出画面底层、地名 alpha、HUD alpha 三层；
-- 达芬奇工程用 `mv/tools/resolve_lat30.py`；
+- 达芬奇工程用 `mv/tools/resolve_lat30.py`，要在达芬奇的控制台里跑，跑法见 `mv/README.md`；
 - 每次出片后做断帧扫描，响度定在 −14.5 LUFS 左右。
 
 **停点：** 风格帧 → 35 秒样片 → 4K 成片。

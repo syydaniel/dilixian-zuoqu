@@ -25,6 +25,14 @@
 | `places.ts` | 地名表：城市、河流、地形，每个带经度。**只写地名，不画国界、不点国家名** |
 | `scenery.ts` | 每个地区插画的染色 |
 | `globe.tsx`、`NightEarth.tsx` | 进度环画在哪条纬线上。纬度从 `mv_data.json` 的 `meta.lat` 读，检查一下有没有写死的地方 |
+| `scripts/export_parts.py` 的 `PARTS` | 每个地区由哪件乐器演奏哪个声部，键是 `suno/midi/regions/` 里的文件名 |
+| `scripts/mix_region.py` 的 `MIXES` | 每个地区每件乐器的电平、声像、混响和高通 |
+| `scripts/comp_stems.py` 的 `CHOICE` | 用到这个脚本才改：每件乐器用哪一版。现在只写了东亚那一段 |
+| `scripts/export_mv.py` 的 `INFO` 和它下面三行 | 地区的中文名、音阶、领奏乐器；尾声的起止秒数（245、252）和经度（123） |
+| `scripts/export_tracks.py` 的 `REG` | 每个地区的分轨目录、`levels.json` 和起止秒数；`ZH`、`OVR` 是乐器的中文名，有新乐器就补 |
+| `tools/render_layers.sh`、`tools/resolve_lat30.py` | 成片文件名（`北纬30_MV_4K_v4.mp4`）、总长（261.8 秒、7854 帧）、音乐晚几秒进来（7.8 秒），还有达芬奇的工程名和时间线名 |
+| `scripts/cover_ring.py` 最后几行 | 封面上的标题和小字 |
+| `tools/cut_strip.py` | 目前只支持北纬，南纬的线会直接提示并退出 |
 
 ## 画面规范（《北纬30°》定稿时作者确认过的）
 
@@ -39,11 +47,16 @@
 
 ```bash
 # 整片 4K（30 fps，设计尺寸 1920×1080）
-caffeinate -dims npx remotion render Lat30Film out/full/mv_4k.mp4 --scale=2 --chrome-mode=headless-shell --gl=angle
+caffeinate -dims npx remotion render Lat30Film out/full/北纬30_MV_4K_v4.mp4 --scale=2 --chrome-mode=headless-shell --gl=angle
 # 分层：V1 画面底层 / V2 地名 alpha / V3 HUD alpha（ProRes 4444），外加音频分轨
 bash tools/render_layers.sh
-# 达芬奇工程：V1–V3 分层，V4 参考（关着）；A1 混音，A2 配音，A3 音乐
-DLX_MV_OUT=$(pwd)/out python tools/resolve_lat30.py
+```
+
+达芬奇工程用 `tools/resolve_lat30.py` 搭：V1–V3 分层，V4 参考（关着）；A1 混音，A2 配音，A3 音乐。它要在达芬奇里面跑，终端里直接 `python` 会报找不到 `resolve`。打开达芬奇的「工作区 → 控制台」，选 Py3，输入：
+
+```python
+import os; os.environ['DLX_MV_OUT'] = '/绝对路径/out'
+exec(open('/绝对路径/tools/resolve_lat30.py').read()); print(result)
 ```
 
 - `Lat30Film` 的 `layer` 属性有四个值：`all | base | labels | hud`。

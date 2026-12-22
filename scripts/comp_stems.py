@@ -18,10 +18,13 @@ T = HERE / f"out/{VER}/suno/takes/{region}"
 P = {r["id"]: r for r in json.load(open(HERE / f"out/{VER}/suno/parts/{region}/parts.json"))["parts"]}
 NEW = T / "all15/_zero"            # zero-start takes, already shifted into place
 OLD = T / "all15/_late_v1"
-# id: "new" | "old+fill" (scores from 2026-11-27 comparison)
+# id: "new" | "old+fill" (scores from 2026-11-27 comparison) — 01_east_asia only, rewrite for another region
 CHOICE = {"guzheng": "new", "cellos": "new", "shaker": "new",
           "pipa": "old+fill", "violins": "old+fill", "bass": "old+fill", "dagu": "old+fill",
           "glock": "old", "celesta": "old"}
+for d in (NEW, OLD):
+    if not d.is_dir(): sys.exit(f"没有 {d}。先把两版分轨手动放好：zero 版（已放回时间线）放 all15/_zero，晚开头的那版放 all15/_late_v1。")
+if set(CHOICE) - set(P): sys.exit(f"{region} 里没有这些乐器：{'、'.join(sorted(set(CHOICE) - set(P)))}。CHOICE 只适用于 01_east_asia，换地区要重写。")
 XF = 0.12
 log = {}
 for pid, how in CHOICE.items():

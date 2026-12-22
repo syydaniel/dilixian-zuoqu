@@ -19,9 +19,6 @@ from common import PROJ as HERE, DER, VER, LINE  # HERE = 项目目录（line.ya
 v = sys.argv[1] if len(sys.argv) > 1 else "v1"
 region = sys.argv[2] if len(sys.argv) > 2 else "01_east_asia"
 O = HERE / "out" / v
-src = pm.PrettyMIDI(str(O / f"suno/midi/regions/{region}.mid"))
-D = O / f"suno/parts/{region}"; D.mkdir(parents=True, exist_ok=True)
-for f in D.glob("*.mid"): f.unlink()
 
 # id, zh, en (for the prompt), source track, drum notes (None = pitched), playable range (MIDI), GM program for previews
 PARTS = {
@@ -178,6 +175,11 @@ PARTS = {
         ("dagu", "大鼓", "Chinese big drum (dagu)", "cine", {35}, None, 0),
     ],
 }
+if region not in PARTS:
+    sys.exit(f"PARTS 表里没有「{region}」。现在有：{'、'.join(PARTS)}。换了线要照这条线的地区重写 PARTS，键就是 suno/midi/regions/ 里的文件名。")
+src = pm.PrettyMIDI(str(O / f"suno/midi/regions/{region}.mid"))
+D = O / f"suno/parts/{region}"; D.mkdir(parents=True, exist_ok=True)
+for f in D.glob("*.mid"): f.unlink()
 
 bpm = 96
 tracks = {}  # a name can appear on several tracks (Persian quarter-tone groups live on their own channel); merge them
@@ -205,8 +207,9 @@ for n_, (pid, zh, en, srcname, drums, rng, prog) in enumerate(PARTS[region], 1):
     rows.append(dict(file=fn, id=pid, zh=zh, en=en, source=",".join(names), notes=len(out), t0=round(t0, 3), t1=round(t1, 3),
                      lo=min(ps), hi=max(ps), octave_moved=moved, drum=drums is not None))
 
-MAN = {f"{m['i']:02d}_{m['region']}": m for m in json.load(open(O / "suno/upload/manifest.json"))}
-R0, R1 = MAN[region]["core"] if region in MAN else (  # region core, seconds (the coda has no upload entry: use its MIDI span,
+MF = O / "suno/upload/manifest.json"  # left over from the whole-band uploads; a new line has none
+MAN = {f"{m['i']:02d}_{m['region']}": m for m in json.load(open(MF))} if MF.exists() else {}
+R0, R1 = MAN[region]["core"] if region in MAN else (  # region core, seconds (no upload entry, e.g. the coda: use its MIDI span,
     min(n.start for i in src.instruments for n in i.notes), max(n.end for i in src.instruments for n in i.notes))
 def mmss(t): return f"{int(t // 60)}:{t % 60:04.1f}"
 for r in rows:

@@ -1,7 +1,8 @@
 #!/bin/zsh
 # 达芬奇分层素材：V1 画面底层（H.264 4K）、V2 地名（ProRes 4444 带透明）、V3 HUD 与文字（ProRes 4444 带透明），
 # 加音频分轨（混音 / 开头配音 / 音乐），都和成片同长 7854 帧 = 261.8 s。
-cd "${0:A:h}/.."
+cd "$(dirname "$0")/.."
+mkdir -p out/layers
 LOG=out/layers/render.log
 : > $LOG
 R="npx remotion render src/index.ts Lat30Film --scale=2 --muted --concurrency=6 --chrome-mode=headless-shell --gl=angle --timeout=120000 --log=error"

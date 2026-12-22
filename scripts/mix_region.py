@@ -95,7 +95,8 @@ MIXES = {"01_east_asia": {
     "guzheng": (0, 0.0, .35, 200), "dizi": (-4, 0.30, .35, 400), "pipa": (-7, -0.30, .25, 150), "erhu": (-9, -0.15, .35, 300),
     "cellos": (-6, 0.15, .35, 55), "dagu": (-6, 0.0, .35, 30),
 }}
-MIX = next(v for k, v in MIXES.items() if k in str(S.resolve()))
+MIX = next((v for k, v in MIXES.items() if k in str(S.resolve())), None)
+if MIX is None: sys.exit(f"MIXES 表里没有这个地区：{S}。现在有：{'、'.join(MIXES)}。换了线要照这条线的地区和乐器重写 MIXES。")
 sr = None; bus = None; wet = None; rep = {}
 for f in sorted(S.glob("[0-9][0-9]_*.wav")):
     pid = f.stem.split("_", 1)[1]

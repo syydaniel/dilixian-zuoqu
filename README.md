@@ -53,7 +53,7 @@ python3 -m venv ~/.venvs/dlx && ~/.venvs/dlx/bin/pip install numpy pandas pyyaml
 - Python 3.11 以上，还有上面那串库。
 - [曲风环游](https://github.com/syydaniel/qufeng-huanyou)，各地区的音阶和乐器都从那边来。如果装在别处，设一下环境变量 `QUFENG_SCRIPTS`。
 - Suno 的付费档，第 5 步要用，想用 Studio 得 Premier 档。
-- Remotion，做 MV 用。默认是 1920×1080、30 fps，加上 `--scale=2` 可以出 4K。换一条线要改哪些地方，写在 `mv/README.md` 里。
+- Remotion，做 MV 用。默认是 1920×1080、30 fps，加上 `--scale=2` 可以出 4K。换一条线要改哪些地方，写在 `mv/README.md` 里。MV 里的卫星条带目前只支持北纬。
 - DaVinci Resolve，调色加颗粒用，没有也行。
 
 我只在苹果芯片的 Mac 上跑过。

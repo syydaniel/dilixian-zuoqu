@@ -4,8 +4,7 @@ lat: 30.0            # 纬度，南纬写负数。会对齐到 1/120°（约 0.9
 start_lon: 123.0     # 起点经度。选在海岸外，曲子从海上出发、绕一圈回到岸边，结尾才能弯成圈
 direction: west      # west：往西走（30°N 实例：东海 → 青藏高原 → … → 太平洋 → 东海）；east：往东
 band_deg: 0.5        # 远山声部看线南北多宽（度）。±0.5° ≈ ±55 km
-version: v0          # 作曲版本：v0 骨架；加层以后 v1；规则每改一版加一
-rules: rules.yaml    # 作曲规则（模板：rules.example.yaml）
+rules: rules.yaml    # 作曲规则（模板：rules.example.yaml）。作曲版本也写在那里面的 version：v0 骨架；加层以后 v1；规则每改一版加一
 # 定稿以后再填：
 # release_wav: out/v1/master.wav   # 发布用母带，MV 跟着它的时钟走
 # release_shift: -4.7              # 母带时间 = 作曲时间 + shift（母带开头和作曲时间对不齐时用）

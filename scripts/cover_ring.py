@@ -54,7 +54,7 @@ def ctext(y, s, size, fill, idx=1):
     ft = ImageFont.truetype(f, size, index=idx); w = T.textlength(s, font=ft); T.text((C - w / 2, y), s, font=ft, fill=fill)
 ctext(W * 0.435, "北纬30°", int(W * 0.082), (255, 255, 255))
 ctext(W * 0.535, "海拔写成的旋律", int(W * 0.030), (255, 214, 150), 0)
-ctext(W * 0.905, "沿北纬 30° 绕地球一圈 · 34,707 km · 每个音都来自真实海拔", int(W * 0.019), (170, 190, 215), 0)
+ctext(W * 0.905, "沿北纬 30° 绕地球一圈 · 34,706 km · 每个音都来自真实海拔", int(W * 0.019), (170, 190, 215), 0)
 # start marker at the top: East China Sea, where the loop begins and ends
 T.ellipse([C - W * .008, C - R0 - W * .008, C + W * .008, C - R0 + W * .008], fill=(255, 255, 255))
 img.save(out, quality=95, subsampling=0)

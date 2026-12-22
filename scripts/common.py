@@ -32,5 +32,7 @@ NAME = LINE.get("name", f"{LAT:g}°")
 RAW = PROJ / "data/raw"; DER = PROJ / "data/derived"; OUT = PROJ / "out"
 for d in (RAW, DER, OUT):
     d.mkdir(parents=True, exist_ok=True)
-VER = str(LINE.get("version", "v1"))  # 作曲版本：规则每改一版加一
+_rules = PROJ / LINE.get("rules", "rules.yaml")
+# 作曲版本：规则每改一版加一。以规则文件里的 version 为准，compose.py 就是按它建 out/<版本>/ 的
+VER = str((yaml.safe_load(open(_rules)) if _rules.exists() else LINE).get("version", "v1"))
 QUFENG = Path(os.environ.get("QUFENG_SCRIPTS", Path.home() / ".claude/skills/qufeng-huanyou/scripts"))

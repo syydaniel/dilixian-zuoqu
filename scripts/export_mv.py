@@ -7,7 +7,7 @@ Clock: song time (notes.json) = (route beats + 8 intro beats) × 0.625 s. The re
 song time 5.0, so release time = song time − 4.7. Every profile cell gets its own release time with the same rule
 the melody used (land 50 km/beat, ocean 250 km/beat), so a cell crosses the playhead exactly when its note sounds.
 """
-import json, shutil
+import json, shutil, sys
 from pathlib import Path
 import numpy as np, pandas as pd, yaml
 import librosa
@@ -73,9 +73,11 @@ for r in N["runs"]:
     key = r["region"]
     if key == "ocean":
         key = "ocean_atl" if oc == 0 else "ocean_pac"; oc += 1
+    if key not in INFO:
+        sys.exit(f"INFO 表里没有「{key}」。换了线要照 rules.yaml 的地区补上：中文名、音阶、领奏乐器。现在有：{'、'.join(INFO)}")
     zh, scale, lead = INFO[key]
     regions.append(dict(key=key, zh=zh, scale=scale, lead=lead, t0=rel(r["t0"]), t1=rel(r["t1"]), lon0=r["lon0"], lon1=r["lon1"], km=round(r["km"])))
-end_song = 252.0
+end_song = 252.0  # 30°N only: the coda is song 245.0–252.0 at lon 123 — change these for another line
 regions.append(dict(key="coda", zh=INFO["coda"][0], scale=INFO["coda"][1], lead=INFO["coda"][2], t0=rel(245.0), t1=rel(end_song),
                     lon0=123.0, lon1=123.0, km=0))
 

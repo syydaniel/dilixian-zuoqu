@@ -7,15 +7,15 @@ For each region: the stems folder mix_region.py read, the window [T0, T1 + 2 s t
 (levels.json gain_db) and the region's master gain (−14 LUFS − lufs_in). Level = RMS of the gained stem per 1/60 s,
 in dBFS, stored as 0–99 over −60…−10 dB. Times are on the release clock (song time − 4.7 s).
 """
-import json
+import json, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
 
 from common import PROJ as HERE, DER, VER, LINE  # HERE = 项目目录（line.yaml 所在）
 TK = HERE / f"out/{VER}/suno/takes"
 OUT = HERE / "mv/public/line/tracks.json"; OUT.parent.mkdir(parents=True, exist_ok=True)
-SHIFT = -4.7; HOP = 1 / 60; TAIL = 2.0
-REG = [  # key, stems dir, levels.json, song T0, T1
+SHIFT = float(LINE.get("release_shift", -4.7)); HOP = 1 / 60; TAIL = 2.0
+REG = [  # key, stems dir, levels.json (None = the region folder's *v1.levels.json), song T0, T1 — 30°N only, rewrite for another line
     ("east_asia", "01_east_asia/all15", "01_east_asia/01_east_asia_suno_mix_v3.levels.json", 5.0, 52.5),
     ("south_asia", "02_south_asia/stems", None, 52.5, 72.5),
     ("iran_plateau", "03_iran_plateau/stems", None, 72.5, 92.5),
@@ -51,7 +51,10 @@ ORDER = {"lead": 0, "mel": 1, "pad": 2, "low": 3, "color": 4, "perc": 5}
 out = []
 for key, sd, lv, T0, T1 in REG:
     d = TK / sd
-    lvf = TK / lv if lv else next(d.parent.glob("*v1.levels.json"))
+    lvf = TK / lv if lv else next(d.parent.glob("*v1.levels.json"), None)
+    if not lvf or not lvf.exists():
+        sys.exit(f"{key}：找不到 {lvf or d.parent / '*v1.levels.json'}。先跑 mix_region.py，输出写成 {d.parent.name}/<名字>v1.wav；"
+                 "换了线，REG 表里的地区、目录和起止秒数要照这条线重写。")
     L = json.load(open(lvf)); master = -14.0 - L["_master"]["lufs_in"]
     tracks = []
     for f in sorted(d.glob("[0-9][0-9]_*.wav")):
