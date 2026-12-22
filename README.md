@@ -1,5 +1,9 @@
 # 地理线作曲 Dilixian-Zuoqu
 
+<!-- series:head 由 syydaniel/skills 生成，请到那边改 -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/dilixian-zuoqu-dark.svg"><img src="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/dilixian-zuoqu-light.svg" width="100%" alt="地理线作曲：沿一条纬线走一圈，把海拔变成曲子"></picture>
+<!-- /series:head -->
+
 **沿着地球上的一条纬线走一圈，把海拔变成一首曲子。**
 
 这是一个给 AI 助手（Claude Code、Codex 等）用的 skill。你给它一条纬线，它会交出三样东西：
@@ -10,6 +14,26 @@
 整套做法只有一条铁律：**不手动改任何一个音。** 哪里听着不对，就回去改规则，再整首重新生成。旋律是地球写的，规则是人定的，乐器由 AI 演奏，混音是人做的。
 
 第一个实例是《北纬30°》：从东海出发，往西绕地球一圈，34,706 公里，370 个旋律音，4 分 08 秒。北回归线已经实测跑通到骨架版。
+
+<!-- series:card 由 syydaniel/skills 生成，请到那边改 -->
+| 一眼看懂 | |
+| --- | --- |
+| 什么时候用 | 想把一条真实的纬线做成一首曲子和一支 MV |
+| 什么时候用别的 | 已经有旋律，只想换地方风格，用[曲风环游](https://github.com/syydaniel/qufeng-huanyou) |
+| 装好以后这样说 | 「用地理线作曲，把北回归线变成一首歌」 |
+| 要准备什么 | Python 3.11 以上、曲风环游、Remotion，以及 Suno 付费档 |
+| 什么电脑 | 在 Apple 芯片的 Mac 上跑过 |
+| 哪里要你点头 | 每一步都停下来给你看或给你听 |
+| 看视频 | [《北纬30°》是怎么做的](https://www.bilibili.com/video/BV1GU1gzJEEv/) |
+
+装它，或者更新它（已经装过的会更新到最新，你自己的配置不会动）：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/syydaniel/skills/main/install.sh | bash -s -- dilixian-zuoqu
+```
+
+<sub>**Latitude Composer.** Follows a line of latitude around the Earth and turns the elevation into music and a synced film. Needs: Python 3.11+, Tune Around the World, Remotion, and a paid Suno plan. Runs on: Tested on Apple silicon Macs.</sub>
+<!-- /series:card -->
 
 ## 八步，每一步都停下来给你看
 
@@ -81,13 +105,13 @@ reference/          《北纬30°》全过程、规则书实例、Suno 逐件演
 - 北回归线只跑到了骨架版，后面的步骤只在北纬30° 上完整走过。
 - 像不像当地的音乐、好不好听，程序指标证明不了，最后要靠耳朵判断。
 
-## 同一系列的 skill
+<!-- series:foot 由 syydaniel/skills 生成，请到那边改 -->
+## 搭着用
 
-- [曲风环游 qufeng-huanyou](https://github.com/syydaniel/qufeng-huanyou)：一首曲子进去，八个国家的版本出来。
-- [卡字 kazi](https://github.com/syydaniel/kazi)：让讲解动画的画面卡在旁白的关键词上。
-- [开口 kaikou](https://github.com/syydaniel/kaikou)：让克隆的声音，一开口就说人话。
-- [剧组 juzu](https://github.com/syydaniel/juzu)：从改文案到出片，一个人的 B 站知识视频剧组。
-- [真实感开关 zhenshi-kaiguan](https://github.com/syydaniel/zhenshi-kaiguan)：用纯代码做出看着像拍出来的 3D 画面。
+- **[曲风环游](https://github.com/syydaniel/qufeng-huanyou)**：必须一起装，各地区的音阶和乐器都从那里来。安装脚本会自动带上。
+
+<sub>同系列：写稿和声音 [人味](https://github.com/syydaniel/renwei) · [开口](https://github.com/syydaniel/kaikou) · [声音克隆傻瓜包](https://github.com/syydaniel/shaguokelong-qwen-tts)；画面 [卡字](https://github.com/syydaniel/kazi) · [真实感开关](https://github.com/syydaniel/zhenshi-kaiguan) · [小卡](https://github.com/syydaniel/xiaoka)；音乐和卡点 [曲风环游](https://github.com/syydaniel/qufeng-huanyou) · 地理线作曲 · [人脸对齐快剪](https://github.com/syydaniel/face-aligned-montage)；整条流程 [套娃](https://github.com/syydaniel/taowa) · [剧组](https://github.com/syydaniel/juzu) · [对话变技能](https://github.com/syydaniel/duihua-bian-jineng)。拿不准用哪个，看[怎么选](https://github.com/syydaniel/skills#怎么选)。</sub>
+<!-- /series:foot -->
 
 ## 许可
 
